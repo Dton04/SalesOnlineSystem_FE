@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-white antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold text-white;
+  }
+}
+
+@layer components {
+
+  /* Button Components */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-lg cursor-pointer transition-all duration-300 relative overflow-hidden outline-none;
+  }
+
+  .btn::before {
+    content: '';
+    @apply absolute top-1/2 left-1/2 w-0 h-0 rounded-full bg-white/10 -translate-x-1/2 -translate-y-1/2 transition-all duration-500;
+  }
+
+  .btn:hover::before {
+    @apply w-[300px] h-[300px];
+  }
+
+  .btn:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-purple-600 text-white shadow-md hover:shadow-lg hover:shadow-glow hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-background-elevated text-white border border-gray-700 hover:bg-background-hover hover:border-primary;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-white hover:bg-background-hover;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-lg;
+  }
+
+  .btn:disabled {
+    @apply opacity-50 cursor-not-allowed pointer-events-none;
+  }
+
+  /* Form Components */
+  .form-group {
+    @apply mb-6;
+  }
+
+  .form-label {
+    @apply block mb-2 text-sm font-medium text-white;
+  }
+
+  .form-input,
+  .form-textarea,
+  .form-select {
+    @apply w-full px-4 py-3 text-base text-white bg-background-elevated border border-gray-700 rounded-md transition-all duration-300 outline-none;
+    @apply focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    @apply text-gray-500;
+  }
+
+  .form-textarea {
+    @apply min-h-[120px] resize-y;
+  }
+
+  .form-error {
+    @apply block mt-1 text-sm text-red-500;
+  }
+
+  /* Card Components */
+  .card {
+    @apply bg-background-card rounded-xl p-8 shadow-md transition-all duration-300 border border-gray-700;
+    @apply hover:shadow-lg hover:-translate-y-1;
+  }
+
+  .card-header {
+    @apply mb-6;
+  }
+
+  .card-title {
+    @apply text-xl font-bold text-white mb-1;
+  }
+
+  .card-subtitle {
+    @apply text-sm text-gray-400;
+  }
+
+  .card-body {
+    @apply mb-6;
+  }
+
+  .card-footer {
+    @apply pt-6 border-t border-gray-800;
+  }
+
+  /* Glassmorphism Effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply w-10 h-10 border-4 border-gray-700 border-t-primary rounded-full animate-spin;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-br from-primary to-purple-600 bg-clip-text text-transparent;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  @apply w-2.5 h-2.5;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded-full hover:bg-primary;
+}
+
+/* Selection Styling */
+::selection {
+  @apply bg-primary text-white;
+}
+
+::-moz-selection {
+  @apply bg-primary text-white;
+}
